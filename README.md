@@ -127,10 +127,12 @@ assets/            placeholder logo, software logos
 
 ## Credits
 
-Developed and run in production at the **CELLIM core facility**,
+Developed and run in production at the [**CELLIM core facility**](https://cellim.ceitec.cz/),
 [CEITEC Masaryk University](https://www.ceitec.eu/), Brno, Czech Republic.
 
-<img src="docs/img/ceitec_cellim_logo.png" alt="CEITEC CELLIM" width="320">
+<a href="https://cellim.ceitec.cz/"><img src="docs/img/ceitec_cellim_logo.png" alt="CEITEC CELLIM" width="320"></a>
+
+Website: https://cellim.ceitec.cz/
 
 ### Acknowledgement
 
