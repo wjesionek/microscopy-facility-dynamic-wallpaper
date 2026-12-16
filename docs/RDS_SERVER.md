@@ -71,7 +71,7 @@ higher rights. This works even when users are not allowed to run their own code.
 | Symptom | Cause / fix |
 |---|---|
 | Only one user's wallpaper updates | refresher task must use `MultipleInstances Parallel` (the installer sets it) |
-| Users signed in before installation never update | the time trigger covers them; reinstall the refresher if it's missing |
+| Users who were signed in before installation don't update | the time trigger covers them; reinstall the refresher if it's missing |
 | "Status unknown" on the wallpaper | `state/processes.json` older than `process_state_max_age_min`; check the monitor task |
 | User shown as account name instead of full name | set *Full name* of the local account (`Set-LocalUser -Name jdoe -FullName 'Jane Doe'`) |
 | Wallpaper half grey / corrupted | shouldn't happen: all writes are atomic. Check disk space. |

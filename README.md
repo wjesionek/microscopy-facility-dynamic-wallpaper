@@ -24,9 +24,9 @@ users need no admin rights.
 
 ## Why
 
-At our facility users kept asking the same questions: *Is someone booked after me? Which
+At our facility, users kept asking the same questions: *Is someone booked after me? Which
 objective is on the confocal today? Why is Imaris busy?* Putting the answers on the desktop
-(the one screen everyone looks at) cut down on double bookings, cut licence blocking and gave us a
+(the one screen everyone looks at) cut down on double bookings and licence blocking, and gave us a
 channel for urgent notices ("storage is down, save data locally") that people actually read.
 
 We share it as **inspiration for other core facilities**. Take the parts you like.
@@ -43,7 +43,7 @@ We share it as **inspiration for other core facilities**. Take the parts you lik
 | Facility-wide messages | a red warning line plus an announcement with a QR code or your own banner |
 | Shared server wallpaper | running software per licence and per user, CPU/RAM/GPU averaged over 2 min, a "do not Disconnect, Sign out" notice |
 | Robust delivery | atomic writes (a client never gets a half-written PNG), PNG validation on the client, wallpapers kept as they are if the booking system is down |
-| Any screen | rendered at 4K and scaled to e.g. 2560×1600; dual-monitor span mode |
+| Any screen | rendered at 4K and scaled to fit any screen (e.g. 2560×1600); dual-monitor span mode |
 
 ## Booking systems
 
@@ -51,7 +51,7 @@ The booking source is a small plug-in (`server/sources/`). Included:
 
 | Source | Use it when |
 |---|---|
-| `csv` | you can export bookings to CSV, or for testing (a published Google Sheet works too) |
+| `csv` | you can export bookings to CSV (a published Google Sheet works too), or for testing |
 | `ics` | your booking system or calendar publishes iCalendar feeds |
 | `ideaelan` | you use **iDEA Elan / Infinity X** (reads the public calendar API) |
 | `html_example` | template for scraping a booking web page |
@@ -120,7 +120,7 @@ assets/            placeholder logo, software logos
 ## Security notes
 
 * `config/settings.yaml` can hold API keys. It is git-ignored; keep it that way.
-* The HTTP server exposes **only** the output folder, without directory listing. Allow its port
+* The HTTP server exposes **only** the output folder, with directory listings disabled. Allow its port
   for your instrument subnet only (`install_server_tasks.ps1 -FirewallSubnet ...`).
 * Users get read-only access to the client/refresher folder and none to the generator folder;
   nothing they can edit is ever executed with higher rights.

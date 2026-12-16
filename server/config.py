@@ -37,6 +37,7 @@ DEFAULTS = {
         'reservations_title': "Today's Reservations:",
         'no_reservations_text': 'No reservations today',
         'merge_consecutive': True,
+        'png_optimize': True,
     },
     'branding': {
         'facility_name': 'Core Facility',
@@ -139,6 +140,8 @@ def load_instruments(settings):
         merged = _deep_merge(details, entry)        # instruments.yaml wins
         synced = read_json(os.path.join(settings['paths']['state_dir'], f'hardware_{inst_id}.json'))
         for key in ('objectives', 'filters'):       # Google Docs sync result, if any
+            if key == 'filters' and merged.get('skip_filters'):
+                continue                            # keep hand-written filters
             if synced.get(key):
                 merged[key] = synced[key]
         merged.setdefault('name', inst_id)

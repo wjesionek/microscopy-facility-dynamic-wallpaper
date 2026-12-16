@@ -2,7 +2,7 @@
 HTML scraper - an EXAMPLE to copy when your booking system has no API or
 calendar feed, only a web page listing today's reservations.
 
-It reads a page like examples/demo_schedule.html:
+It reads a page like examples/demo/schedule.html:
 
     <div class="instrument" data-name="Confocal LSM 880">
       <ul>

@@ -8,7 +8,7 @@ settings.yaml:
     booking:
       source: csv
       csv:
-        path: 'examples/demo_reservations.csv'   # or https://... (e.g. a published Google Sheet as CSV)
+        path: 'examples/demo/reservations.csv'   # or https://... (e.g. a published Google Sheet as CSV)
         delimiter: ','
 
 Expected columns (header names are case-insensitive):

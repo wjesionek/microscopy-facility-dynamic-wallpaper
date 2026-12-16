@@ -24,8 +24,15 @@ instruments:
     name: 'Widefield 1'
     resolution: {width: 2560, height: 1600}
 
+  # Software licences shown on the server wallpaper (settings.yaml -> server_wallpaper)
   zen-license:
     name: 'ZEN analysis licence'
+    wallpaper: false
+  imaris-license:
+    name: 'Imaris licence'
+    wallpaper: false
+  lasx-license:
+    name: 'LAS X licence'
     wallpaper: false
 
 # Booking-system names to skip silently (rooms, desks, retired instruments ...)

@@ -88,9 +88,12 @@ def parse_doc(html, unknown_mounted=True):
     classes = _css_classes(soup)
     objectives, filters = [], []
 
-    def status(cell):
-        s = cell_mounted(cell, classes)
-        return unknown_mounted if s is None else s
+    def status(*cells):
+        for cell in cells:                   # first cell with a status colour wins
+            s = cell_mounted(cell, classes)
+            if s is not None:
+                return s
+        return unknown_mounted
 
     for table in soup.find_all('table'):
         rows = table.find_all('tr')
@@ -104,12 +107,17 @@ def parse_doc(html, unknown_mounted=True):
                 cols.setdefault('name', i)
             elif h == 'na':
                 cols['na'] = i
-            elif any(k in h for k in ('serial', 'number', 'cat')):
+            elif any(k in h for k in ('serial', 'number', 'cat', 'evident')):
                 cols['number'] = i
             elif 'pos' in h:
                 cols['pos'] = i
         if 'name' not in cols:
             continue
+        # Layout "| 1 | DAPI |" with an unlabelled first column: it holds the
+        # position, and staff often colour that cell instead of the name.
+        status_col = None
+        if cols['name'] > 0 and 'pos' not in cols:
+            cols['pos'] = status_col = 0
         for row in rows[1:]:
             cells = row.find_all(['td', 'th'])
             if len(cells) <= cols['name']:
@@ -117,7 +125,10 @@ def parse_doc(html, unknown_mounted=True):
             name = cells[cols['name']].get_text(strip=True)
             if not name:
                 continue
-            item = {'name': name, 'mounted': status(cells[cols['name']])}
+            status_cells = [cells[cols['name']]]
+            if status_col is not None and len(cells) > status_col:
+                status_cells.append(cells[status_col])
+            item = {'name': name, 'mounted': status(*status_cells)}
             for key in ('na', 'number', 'pos'):
                 if key in cols and len(cells) > cols[key]:
                     text = cells[cols[key]].get_text(strip=True)
@@ -129,6 +140,21 @@ def parse_doc(html, unknown_mounted=True):
     return {'objectives': order(objectives), 'filters': order(filters)}
 
 
+def _changes(old, new, kind):
+    """Human-readable differences between the previous and the new list."""
+    state = lambda m: 'mounted' if m else 'not mounted'  # noqa: E731
+    old_by = {i['name']: i for i in old or []}
+    new_by = {i['name']: i for i in new or []}
+    out = []
+    for name, item in new_by.items():
+        if name not in old_by:
+            out.append(f"{kind} '{name}': added ({state(item['mounted'])})")
+        elif old_by[name].get('mounted') != item['mounted']:
+            out.append(f"{kind} '{name}': {state(old_by[name].get('mounted'))} -> {state(item['mounted'])}")
+    out += [f"{kind} '{name}': removed" for name in old_by if name not in new_by]
+    return out
+
+
 def sync_all(settings):
     cfg = settings['google_docs_sync']
     docs = cfg.get('documents') or {}
@@ -138,7 +164,7 @@ def sync_all(settings):
     for inst_id, doc_id in docs.items():
         url = f"https://docs.google.com/document/d/{doc_id}/export?format=html"
         try:
-            resp = requests.get(url, timeout=15)
+            resp = requests.get(url, timeout=15, headers={'User-Agent': 'facility-wallpaper/1.0'})
             resp.raise_for_status()
             data = parse_doc(resp.text, cfg.get('unknown_color_means_mounted', True))
         except Exception as e:
@@ -148,11 +174,26 @@ def sync_all(settings):
             print(f"  [WARN] {inst_id}: no objective/filter tables found")
             continue
         path = os.path.join(state_dir, f"hardware_{inst_id}.json")
+        previous = {}
+        if os.path.exists(path):
+            try:
+                with open(path, 'r', encoding='utf-8') as f:
+                    previous = json.load(f)
+            except Exception:
+                pass
         tmp = path + '.tmp'
         with open(tmp, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
         os.replace(tmp, path)
-        print(f"  [OK] {inst_id}: {len(data['objectives'])} objectives, {len(data['filters'])} filters")
+        changes = (_changes(previous.get('objectives'), data['objectives'], 'Objective')
+                   + _changes(previous.get('filters'), data['filters'], 'Filter'))
+        counts = f"{len(data['objectives'])} objectives, {len(data['filters'])} filters"
+        if changes and previous:
+            print(f"  [CHANGE] {inst_id}: {counts}")
+            for c in changes:
+                print(f"    -> {c}")
+        else:
+            print(f"  [OK] {inst_id}: {counts}")
 
 
 if __name__ == '__main__':

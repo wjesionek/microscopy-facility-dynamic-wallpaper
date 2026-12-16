@@ -98,6 +98,6 @@ def fetch(cfg: dict, day) -> list[dict]:
     }]
 ```
 
-Return everything that touches `day`. Clipping to the day, merging and sorting are done for you.
+Return every reservation that overlaps `day`. Clipping to the day, merging and sorting are done for you.
 Raise an exception on failure so the old wallpapers are kept.
 Test it with `python server/generate.py --only <instrument id>`.

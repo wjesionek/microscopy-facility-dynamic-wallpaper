@@ -112,7 +112,7 @@ try {
     $used = [math]::Round($total - $os.FreePhysicalMemory / 1MB, 1)
     $metrics.ram_total_gb = $total
     $metrics.ram_used_gb = $used
-    $metrics.ram_percent = [math]::Round($used / $total * 100, 0)
+    if ($total -gt 0) { $metrics.ram_percent = [math]::Round($used / $total * 100, 0) }
 } catch {}
 if ($gpuName) {
     $metrics.gpu_name = $gpuName

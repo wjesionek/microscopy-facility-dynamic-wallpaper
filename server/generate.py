@@ -258,6 +258,7 @@ def main():
     print(f"[OK] Reservations: {sum(len(v) for v in by_inst.values())} for {len(by_inst)} instruments\n")
 
     written, failed = {}, 0
+    opt = bool(settings['wallpaper'].get('png_optimize', True))
     for inst_id, inst in instruments.items():
         if args.only and inst_id != args.only:
             continue
@@ -268,13 +269,13 @@ def main():
             img = render.finish(render.render_instrument(settings, inst, res, now), inst)
             name = f"wallpaper_{inst_id}.png"
             path = os.path.join(out_dir, name)
-            render.save_png_atomic(img, path)
+            render.save_png_atomic(img, path, optimize=opt)
             written[name] = path
             print(f"  [OK] {inst['name']}: {name} ({len(res)} reservations)")
             if (inst.get('dual_monitor') or {}).get('enabled'):
                 name = f"wallpaper_{inst_id}_dual.png"
                 path = os.path.join(out_dir, name)
-                render.save_png_atomic(render.dual_monitor(img, inst), path)
+                render.save_png_atomic(render.dual_monitor(img, inst), path, optimize=opt)
                 written[name] = path
         except Exception as e:
             failed += 1
@@ -288,7 +289,7 @@ def main():
             img = render.render_server(settings, sections, None, metrics, now)
             name = srv.get('output', 'wallpaper_server.png')
             path = os.path.join(out_dir, name)
-            render.save_png_atomic(img, path)
+            render.save_png_atomic(img, path, optimize=opt)
             written[name] = path
             print(f"  [OK] Server wallpaper: {name}")
         except Exception as e:

@@ -23,6 +23,7 @@ wallpaper:
   reservations_title: "Today's Reservations:"
   no_reservations_text: 'No reservations today'
   merge_consecutive: true       # 9-10 Jane + 10-12 Jane -> 9-12 Jane
+  png_optimize: true            # smaller files for the clients, ~1 s slower per wallpaper
 
 footer:
   test_mode_label: ''           # e.g. 'Dynamic wallpaper - test mode' while piloting
@@ -105,7 +106,7 @@ publish:
 # ---------------------------------------------------------------------
 # Wallpaper for a shared analysis server (RDS / multi-user RDP):
 # live CPU/RAM/GPU, who is running which licensed software, reservations.
-# Needs windows/monitor_processes.ps1 running on that server.
+# Needs windows/server/monitor_processes.ps1 running on that server.
 # ---------------------------------------------------------------------
 server_wallpaper:
   enabled: false

@@ -50,7 +50,7 @@ To point a PC at another instrument later, edit `C:\Wallpaper\client.cfg`.
 
 * Windows 7 / PowerShell 2 is supported. There the task is created with `schtasks.exe` for
   the installing user.
-* If the server is unreachable, the last wallpaper stays.
+* If the server is unreachable, the previous wallpaper remains displayed.
 * A Group Policy that locks the wallpaper will override the client. Don't set one on instrument PCs.
 
 ## 3. Updating

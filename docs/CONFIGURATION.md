@@ -34,6 +34,9 @@ most 150 px high on the 4K wallpaper, so keep the text big and short.
 
 **Instrument out of order**: in `instruments.yaml`, `status: 'Out of order - laser service'` (shown in amber).
 
+**Keep hand-written filters while syncing objectives from Google Docs**: `skip_filters: true`
+in `config/instruments/<id>.yaml`.
+
 **A screen that is not 4K**: `resolution: {width: 2560, height: 1600}`. The wallpaper is
 drawn at 4K and scaled down, so the layout stays the same.
 

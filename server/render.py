@@ -174,12 +174,12 @@ def background(width=W, height=H):
     return img
 
 
-def save_png_atomic(img, path, retries=20, delay=0.25):
+def save_png_atomic(img, path, retries=20, delay=0.25, optimize=True):
     """Writes to <path>.tmp, then replaces the target in one step, so an HTTP
     client never downloads a half-written file. Retries while Windows keeps
     the old file locked (e.g. the HTTP server is sending it)."""
     tmp = path + '.tmp'
-    img.save(tmp, 'PNG')
+    img.save(tmp, 'PNG', optimize=optimize)
     for _ in range(retries):
         try:
             os.replace(tmp, path)
