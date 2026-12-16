@@ -1,0 +1,64 @@
+# Demo configuration - renders example wallpapers without any booking system:
+#   python server/generate.py --settings examples/demo/settings.yaml
+# Output goes to examples/demo/output/
+paths:
+  output_dir: 'examples/demo/output'
+  config_dir: 'examples/demo'
+  state_dir: 'examples/demo/state'
+  log_file: ''
+
+branding:
+  facility_name: 'Imaging Core Facility'
+  logo: 'assets/logo_placeholder.png'
+  contact_qr: 'mailto:imaging@example.org'
+
+warning: 'Network storage maintenance tonight 18:00-20:00 - copy your data before you leave.'
+
+announcement:
+  title: 'Image analysis workshop - 15 January'
+  subtitle: 'Scan the QR code to register'
+  url: 'https://example.org/workshop'
+  label: 'Register:'
+
+display_rules:
+  - type: M
+    weekday: friday
+    from: '15:00'
+    text: 'Cleaning - please switch off the system'
+
+booking:
+  source: csv          # try: ics, html_example
+  csv:
+    path: 'examples/demo/reservations.csv'
+  ics:
+    path: 'examples/demo/calendar.ics'
+    instrument_field: LOCATION
+  html_example:
+    path: 'examples/demo/schedule.html'
+
+server_wallpaper:
+  enabled: true
+  title: 'Analysis Server'
+  process_state_max_age_min: 0      # demo state file never expires
+  software:
+    - name: 'ZEN'
+      instrument: zen-license
+      lines:
+        - {label: 'Blue', key: zen_blue}
+        - {label: 'Black', key: zen_black}
+    - name: 'Imaris'
+      instrument: imaris-license
+      lines: [{key: imaris}]
+    - name: 'LAS X'
+      instrument: lasx-license
+      lines: [{key: lasx}]
+  reserve_logos:
+    - 'assets/zenblue_logo.png'
+    - 'assets/zenblack_logo.png'
+    - 'assets/imaris_logo.png'
+    - 'assets/lasx_logo.png'
+  notice:
+    - {text: 'DO NOT use "Disconnect"!', style: error}
+    - {text: 'It keeps your session and software running,', style: warning}
+    - {text: 'blocking the license for other users.', style: warning}
+    - {text: 'Always use "Sign out" when finished.', style: success}

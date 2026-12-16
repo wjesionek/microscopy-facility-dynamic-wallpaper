@@ -1,0 +1,6 @@
+filters:
+  - {name: 'DAPI', pos: 1, mounted: false}
+  - {name: 'GFP', pos: 2, mounted: true}
+  - {name: 'mCherry', pos: 3, mounted: true}
+notes:
+  - 'DAPI cube is being replaced - expected back next week'

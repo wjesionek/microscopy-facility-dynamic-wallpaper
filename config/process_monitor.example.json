@@ -1,0 +1,12 @@
+{
+  "_comment": "Copy to config/process_monitor.json. Keys are referenced from settings.yaml -> server_wallpaper.software[].lines[].key; values are process names without .exe.",
+  "state_dir": "..\\..\\state",
+  "processes": {
+    "zen_blue": ["ZEN"],
+    "zen_black": ["AIMApplication"],
+    "imaris": ["Imaris"],
+    "lasx": ["LMSApplication"]
+  },
+  "ignore_users": ["SYSTEM", "LOCAL SERVICE", "NETWORK SERVICE"],
+  "metrics_window_seconds": 120
+}

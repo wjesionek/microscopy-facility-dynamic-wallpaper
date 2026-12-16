@@ -1,0 +1,26 @@
+# Per-instrument details: copy to config/instruments/<id>.yaml
+# (objectives/filters are replaced by the Google Docs sync if you enable it)
+
+objectives:
+  - {name: 'Plan-Apochromat 10x/0.45', na: '0.45', mounted: true}
+  - {name: 'Plan-Apochromat 63x/1.40 Oil', na: '1.40', mounted: true}
+  - {name: 'C-Apochromat 40x/1.2 W', na: '1.2', mounted: false}
+
+filters:
+  - {name: 'DAPI', number: '49', pos: 1, mounted: true}
+  - {name: 'GFP', number: '38', pos: 2, mounted: true}
+
+notes:
+  - 'Switch the laser off if nobody is booked after you'
+  - 'Incubator: book the CO2 module together with the microscope'
+
+qr_codes:                      # up to 3
+  - {label: 'Manual', url: 'https://example.org/confocal-1/manual'}
+  - {label: 'Report issue', url: 'https://example.org/issues'}
+
+# image: 'assets/confocal-1.jpg'     # photo shown on the left
+
+# dual_monitor:                      # second screen: static picture + this wallpaper
+#   enabled: true
+#   static_image: 'assets/facility_photo.jpg'
+#   static_side: left

@@ -1,0 +1,143 @@
+# =====================================================================
+# Facility dynamic wallpaper - main settings
+#
+# Copy to config/settings.yaml and edit. settings.yaml is in .gitignore
+# because it can hold API keys - never commit it to a public repository.
+# Relative paths are relative to the repository folder.
+# =====================================================================
+
+paths:
+  output_dir: 'output'          # generated PNGs (the ONLY folder the HTTP server exposes)
+  config_dir: 'config'          # instruments.yaml + instruments/<id>.yaml
+  state_dir: 'state'            # runtime data from the process monitor and Docs sync
+  log_file: 'logs/generator.log'
+  log_max_mb: 10                # rotated to generator.log.old when bigger
+
+branding:
+  facility_name: 'Imaging Core Facility'      # shown if the logo file is missing
+  logo: 'assets/logo_placeholder.png'          # wide PNG with transparency works best
+  contact_label: 'Contact:'
+  contact_qr: 'mailto:imaging@example.org'     # any URL / mailto:; empty = no contact QR
+
+wallpaper:
+  reservations_title: "Today's Reservations:"
+  no_reservations_text: 'No reservations today'
+  merge_consecutive: true       # 9-10 Jane + 10-12 Jane -> 9-12 Jane
+
+footer:
+  test_mode_label: ''           # e.g. 'Dynamic wallpaper - test mode' while piloting
+  show_last_update: true
+
+# Red line in the bottom bar of EVERY wallpaper. Empty = hidden.
+warning: ''
+# warning: 'Network storage is down. Save data locally and copy it after imaging.'
+
+# Optional announcement next to the contact QR (event, survey, new service).
+announcement: {}
+# announcement:
+#   title: 'Image analysis workshop - 15 January'
+#   subtitle: 'Scan to register'
+#   url: 'https://example.org/workshop'     # generated QR code ...
+#   label: 'Register:'
+#   # image: 'assets/workshop_banner.png'  # ... or a ready-made banner (3:1, with its own QR)
+
+# Replace the text shown for certain reservations.
+display_rules: []
+# display_rules:
+#   - type: M                   # maintenance bookings ...
+#     weekday: friday           # ... on Fridays ...
+#     from: '15:00'             # ... starting 15:00 or later
+#     text: 'Cleaning - please switch off the system'
+
+# ---------------------------------------------------------------------
+# Booking source: csv | ics | ideaelan | html_example | <your module>
+# See docs/BOOKING_SOURCES.md
+# ---------------------------------------------------------------------
+booking:
+  source: csv
+  render_on_failure: false      # false = keep the last good wallpapers if the source fails
+
+  csv:
+    path: 'examples/demo/reservations.csv'
+
+  ics:
+    feeds:
+      - instrument: confocal-1
+        url: 'https://booking.example.org/ical/confocal-1.ics'
+
+  ideaelan:
+    base_url: 'https://<host>.azure-api.net'
+    facility_id: '<facilityId>'
+    params:
+      CustomerKey: '<customer>'
+      CustomerType: 'Hybrid'
+      DocumentDB: 'CosmosDB'
+      Storage: 'Cloud'
+      InfraRegion: 'Europe'
+      MessagingType: 'ServiceBus'
+    headers:
+      Ocp-Apim-Subscription-Key: '<public calendar key>'
+      Page-Name: 'publicCalendar'
+    utc_offset_hours: 0
+
+  html_example:
+    path: 'examples/demo/schedule.html'
+
+# Optional objectives/filters from Google Docs (see server/google_docs_sync.py)
+google_docs_sync:
+  enabled: false
+  unknown_color_means_mounted: true
+  documents: {}
+  #  confocal-1: '<google doc id>'
+
+http:
+  port: 8080
+  bind: '0.0.0.0'
+
+# Copy finished files somewhere else (atomically). Typical use: the server
+# wallpaper to a fixed path that a GPO "Desktop Wallpaper" policy points to.
+publish:
+  copies: []
+  # copies:
+  #   - from: 'wallpaper_server.png'
+  #     to: 'C:\Wallpaper\cache\current.png'
+
+# ---------------------------------------------------------------------
+# Wallpaper for a shared analysis server (RDS / multi-user RDP):
+# live CPU/RAM/GPU, who is running which licensed software, reservations.
+# Needs windows/monitor_processes.ps1 running on that server.
+# ---------------------------------------------------------------------
+server_wallpaper:
+  enabled: false
+  output: 'wallpaper_server.png'
+  title: 'Analysis Server'
+  show_metrics: true
+  process_state_max_age_min: 10   # older state = "Status unknown" (0 = never stale)
+  software:
+    - name: 'ZEN'
+      instrument: zen-license     # instruments.yaml id whose reservations are shown
+      lines:                      # keys written by monitor_processes.ps1
+        - {label: 'Blue', key: zen_blue}
+        - {label: 'Black', key: zen_black}
+    - name: 'Imaris'
+      instrument: imaris-license
+      lines: [{key: imaris}]
+    - name: 'LAS X'
+      instrument: lasx-license
+      lines: [{key: lasx}]
+  reserve_title: 'Software you need to reserve:'
+  reserve_logos:
+    - 'assets/zenblue_logo.png'
+    - 'assets/zenblack_logo.png'
+    - 'assets/imaris_logo.png'
+    - 'assets/lasx_logo.png'
+  notice:
+    - {text: 'DO NOT use "Disconnect"!', style: error}
+    - {text: 'It keeps your session and software running,', style: warning}
+    - {text: 'blocking the license for other users.', style: warning}
+    - {text: 'Always use "Sign out" when finished.', style: success}
+
+# Colour overrides (hex or [r, g, b, alpha] for row backgrounds)
+# theme:
+#   background: '#1a1a2e'
+#   success: '#4ade80'

@@ -1,0 +1,33 @@
+# =====================================================================
+# Instruments that get a wallpaper.
+# Copy to config/instruments.yaml.
+#
+#   <id>:                  short id, used in file names: wallpaper_<id>.png
+#     name:                shown on the wallpaper
+#     match:               names/ids your booking system uses for this instrument
+#                          (case-insensitive; default = name)
+#     status:              'Operational' (green) or any other text (amber)
+#     resolution:          optional {width, height} if the screen is not 4K
+#     wallpaper: false     reservations only (e.g. a software licence on the server wallpaper)
+#
+# Longer details (objectives, filters, notes, QR links, picture, dual monitor)
+# go to config/instruments/<id>.yaml - see instruments/confocal-1.example.yaml
+# =====================================================================
+
+instruments:
+  confocal-1:
+    name: 'Confocal 1'
+    match: ['Confocal 1 (LSM)', 'confocal1']
+    status: 'Operational'
+
+  widefield-1:
+    name: 'Widefield 1'
+    resolution: {width: 2560, height: 1600}
+
+  zen-license:
+    name: 'ZEN analysis licence'
+    wallpaper: false
+
+# Booking-system names to skip silently (rooms, desks, retired instruments ...)
+ignore:
+  - 'Seminar room'

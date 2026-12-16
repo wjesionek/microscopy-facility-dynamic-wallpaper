@@ -1,0 +1,9 @@
+{
+  "updated": "2026-01-01T00:00:00",
+  "processes": {
+    "zen_blue":  {"running": true,  "users": ["Jane Doe"]},
+    "zen_black": {"running": false, "users": []},
+    "imaris":    {"running": true,  "users": ["Kim Analyst"]},
+    "lasx":      {"running": false, "users": []}
+  }
+}

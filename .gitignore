@@ -1,0 +1,19 @@
+# Local configuration (may contain API keys, internal hosts, document ids)
+config/settings.yaml
+config/instruments.yaml
+config/instruments/*.yaml
+!config/instruments/*.example.yaml
+config/process_monitor.json
+
+# Runtime data
+/output/
+/state/
+/logs/
+examples/demo/output/
+*.tmp
+*.download
+
+__pycache__/
+*.pyc
+.venv/
+venv/

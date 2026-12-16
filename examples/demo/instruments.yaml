@@ -1,0 +1,20 @@
+instruments:
+  confocal-1:
+    name: 'Confocal 1'
+    match: ['Confocal 1 (LSM)']
+  widefield-1:
+    name: 'Widefield 1'
+    status: 'Limited - DAPI cube missing'
+  lightsheet-1:
+    name: 'Light-sheet 1'
+  zen-license:
+    name: 'ZEN licence'
+    wallpaper: false
+  imaris-license:
+    name: 'Imaris licence'
+    wallpaper: false
+  lasx-license:
+    name: 'LAS X licence'
+    wallpaper: false
+ignore:
+  - 'Seminar room'

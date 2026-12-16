@@ -1,0 +1,11 @@
+{
+  "updated": "2026-01-01T00:00:00",
+  "cpu_percent": 37,
+  "ram_percent": 61,
+  "ram_used_gb": 312.4,
+  "ram_total_gb": 512.0,
+  "gpu_name": "NVIDIA RTX A6000",
+  "gpu_percent": 74,
+  "gpu_mem_used_gb": 21.3,
+  "gpu_mem_total_gb": 48.0
+}

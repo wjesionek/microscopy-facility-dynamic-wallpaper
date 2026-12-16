@@ -1,0 +1,17 @@
+instrument,start,end,user,type
+Confocal 1 (LSM),07:00,08:00,Laser alignment,M
+Confocal 1 (LSM),08:00,10:00,Jane Doe,
+Confocal 1 (LSM),10:00,12:30,Jane Doe,
+Confocal 1 (LSM),13:00,16:00,Alex Researcher,
+Confocal 1 (LSM),16:00,18:00,Course - Live imaging,B
+Confocal 1 (LSM),18:00,23:59,Sam Student,
+Widefield 1,09:00,11:00,Chris Postdoc,
+Widefield 1,12:00,15:30,Pat Technician,
+Widefield 1,15:30,17:00,Service visit,M
+Light-sheet 1,08:30,17:30,Robin PhD,
+ZEN licence,09:00,13:00,Jane Doe,
+ZEN licence,14:00,18:00,Alex Researcher,
+Imaris licence,08:00,12:00,Chris Postdoc,
+Imaris licence,12:00,16:00,Kim Analyst,
+LAS X licence,10:00,11:30,Robin PhD,
+Seminar room,10:00,12:00,Group meeting,
