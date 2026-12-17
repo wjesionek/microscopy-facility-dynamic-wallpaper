@@ -1,6 +1,9 @@
 # Microscopy facility dynamic wallpaper
 
-Live desktop wallpapers for the instrument PCs of an imaging (or any) core facility.
+Live desktop wallpapers for shared computers, showing what's booked on them today.
+Built for the instrument PCs of an imaging core facility, but it works anywhere people
+book shared equipment or rooms (see [Not only for microscopes](#not-only-for-microscopes)).
+
 Every few minutes each microscope's desktop shows **today's bookings**, who is on the
 instrument right now and how much time they have left, which **objectives and filters are
 mounted**, notes, and facility-wide **warnings and announcements**. A shared analysis server
@@ -29,7 +32,26 @@ objective is on the confocal today? Why is Imaris busy?* Putting the answers on 
 (the one screen everyone looks at) cut down on double bookings and licence blocking, and gave us a
 channel for urgent notices ("storage is down, save data locally") that people actually read.
 
-We share it as **inspiration for other core facilities**. Take the parts you like.
+We share it as **inspiration for other core facilities**, and for anyone else with shared,
+bookable equipment. Take the parts you like.
+
+## Not only for microscopes
+
+Nothing in the code is specific to microscopy. An "instrument" is just something with a
+Windows PC and a booking calendar. The objectives/filters panel only appears if you fill it in.
+It also fits:
+
+* **Other core facilities and shared labs**: flow cytometers, sequencers, mass spectrometers,
+  plate readers, cryo-EM, 3D printers, clean-room tools
+* **Shared workstations and licences**: CAD/CAE, GIS, simulation or video-editing PCs,
+  GPU workstations, computer rooms
+* **Rooms and desks**: meeting-room PCs, hot desks, studios, makerspaces, workshops,
+  simulator or training rooms
+* **Any workplace with a booking system** that can export CSV or iCalendar, or that has an API
+  or a web page you can read
+
+For equipment without a PC, the same wallpaper can run on any screen next to it, for example
+a small PC or a signage display showing the image from the HTTP server.
 
 ## What it does
 
@@ -57,7 +79,8 @@ The booking source is a small plug-in (`server/sources/`). Included:
 | `html_example` | template for scraping a booking web page |
 
 Writing your own is ~30 lines: see [docs/BOOKING_SOURCES.md](docs/BOOKING_SOURCES.md).
-Pull requests with connectors for other systems (PPMS, Clustermarket, Agendo, LabArchives Scheduler, ...) are very welcome.
+Pull requests with connectors for other systems (PPMS, Clustermarket, Agendo, LabArchives Scheduler,
+Microsoft 365 / Exchange room calendars, Google Calendar, Skedda, ...) are very welcome.
 
 ## How it works
 
